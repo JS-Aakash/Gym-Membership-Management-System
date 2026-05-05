@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>Gym Membership Management</h1>
+
+        <div class="actions">
+            <button onclick="fetchMembers()">View Members</button>
+            <button onclick="fetchTrainers()">View Trainers</button>
+            <button onclick="fetchAssignments()">View Assignments</button>
+            <button onclick="fetchPayments()">View Payments</button>
+            <button onclick="fetchRevenue()">Total Revenue</button>
+        </div>
+
+        <hr>
+
+        <div class="form-container">
+            <h2>Add New Member</h2>
+            <form id="addMemberForm">
+                <input type="number" id="memberId" placeholder="Member ID" required>
+                <input type="text" id="firstName" placeholder="First Name" required>
+                <input type="text" id="lastName" placeholder="Last Name" required>
+                <input type="email" id="email" placeholder="Email Address" required>
+                <select id="membershipId" required>
+                    <option value="" disabled selected>Select Membership Plan</option>
+                    <option value="1">Basic Monthly ($30)</option>
+                    <option value="2">Premium Annual ($300)</option>
+                    <option value="3">Pro Quarterly ($85)</option>
+                    <option value="4">Student Discount ($20)</option>
+                    <option value="5">Family Package ($150)</option>
+                </select>
+                <button type="submit">Register Member</button>
+            </form>
+            <div id="formMessage"></div>
+        </div>
+
+        <div class="form-container" style="margin-top: 20px;">
+            <h2>Assign Trainer to Member</h2>
+            <form id="assignForm">
+                <input type="number" id="assignId" placeholder="Assignment ID (e.g. 6)" required>
+                <input type="number" id="assignMemberId" placeholder="Member ID" required>
+                <input type="number" id="assignTrainerId" placeholder="Trainer ID" required>
+                <button type="submit" style="grid-column: span 1;">Assign Trainer</button>
+            </form>
+            <div id="assignMessage" class="form-msg"></div>
+        </div>
+
+        <div class="form-container" style="margin-top: 20px;">
+            <h2>Log a Payment</h2>
+            <form id="addPaymentForm">
+                <input type="number" id="payId" placeholder="Payment ID (e.g. 6)" required>
+                <input type="number" id="payMemberId" placeholder="Member ID" required>
+                <input type="number" id="payAmount" placeholder="Amount ($)" required>
+                <select id="payMethod" required>
+                    <option value="" disabled selected>Payment Method</option>
+                    <option value="Credit Card">Credit Card</option>
+                    <option value="Cash">Cash</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                </select>
+                <button type="submit">Record Payment</button>
+            </form>
+            <div id="payMessage" class="form-msg"></div>
+        </div>
+
+        <hr>
+
+        <div id="results">
+            <h2 id="resultTitle">System Data</h2>
+            <div id="tableContainer">
+                <p style="text-align:center; color:#7f8c8d;">Select an action above to view data.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
